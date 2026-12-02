@@ -1,54 +1,58 @@
-/*!
-* Start Bootstrap - Grayscale v7.0.5 (https://startbootstrap.com/theme/grayscale)
-* Copyright 2013-2022 Start Bootstrap
-* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-grayscale/blob/master/LICENSE)
-*/
-//
-// Scripts
-// 
+const root = document.documentElement;
+const themeToggle = document.querySelector(".theme-toggle");
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.getElementById("nav-links");
 
-window.addEventListener('DOMContentLoaded', event => {
+function isDark() {
+    if (root.dataset.theme) return root.dataset.theme === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
 
-    // Navbar shrink function
-    var navbarShrink = function () {
-        const navbarCollapsible = document.body.querySelector('#mainNav');
-        if (!navbarCollapsible) {
-            return;
-        }
-        if (window.scrollY === 0) {
-            navbarCollapsible.classList.remove('navbar-shrink')
-        } else {
-            navbarCollapsible.classList.add('navbar-shrink')
-        }
+function renderThemeIcon() {
+    themeToggle.innerHTML = isDark()
+        ? '<i class="fa-solid fa-sun"></i>'
+        : '<i class="fa-solid fa-moon"></i>';
+}
 
-    };
-
-    // Shrink the navbar 
-    navbarShrink();
-
-    // Shrink the navbar when page is scrolled
-    document.addEventListener('scroll', navbarShrink);
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            offset: 74,
-        });
-    };
-
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
-        });
-    });
-
+themeToggle.addEventListener("click", () => {
+    const theme = isDark() ? "light" : "dark";
+    root.dataset.theme = theme;
+    try {
+        localStorage.setItem("theme", theme);
+    } catch (e) {
+        // Storage can be blocked (private mode); the toggle still works for this visit.
+    }
+    renderThemeIcon();
 });
+
+navToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks.addEventListener("click", (event) => {
+    if (event.target.closest("a")) {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+    }
+});
+
+const linksBySection = new Map(
+    [...navLinks.querySelectorAll("a")].map((link) => [link.getAttribute("href").slice(1), link])
+);
+
+const observer = new IntersectionObserver(
+    (entries) => {
+        entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry) => {
+                linksBySection.forEach((link) => link.classList.remove("active"));
+                linksBySection.get(entry.target.id)?.classList.add("active");
+            });
+    },
+    { rootMargin: "-40% 0px -55% 0px" }
+);
+document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+renderThemeIcon();

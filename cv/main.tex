@@ -1,0 +1,195 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% CV - Ricardo Cordeiro
+% Compile with pdfLaTeX (run twice: the header band needs a second pass).
+% Previous design kept in main_old_design.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[a4paper,top=1.5cm,bottom=1.5cm,left=1.7cm,right=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default]{lato}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{fontawesome5}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\multicolsep}{0pt}
+\emergencystretch=1.5em
+\linespread{1.08}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colours
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{headerbg}{HTML}{1E293B}   % dark slate header band
+\definecolor{accent}{HTML}{2B7BB9}     % blue accent
+\definecolor{bodytext}{HTML}{2D3748}   % main text
+\definecolor{muted}{HTML}{718096}      % dates, secondary text
+\definecolor{tagbg}{HTML}{E8F1F9}      % skill tag background
+\color{bodytext}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Building blocks
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Coloured hyperlink (wraps across lines, unlike \underline)
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+
+% Section heading: uppercase title followed by a thin rule
+\newcommand{\cvsection}[1]{%
+  \par\vspace{10pt}\needspace{8\baselineskip}%
+  {\color{accent}\large\bfseries\MakeUppercase{#1}}%
+  \hspace{8pt}{\color{accent!25}\leaders\hrule height 0.5em depth -0.42em\hfill}%
+  \par\vspace{6pt}}
+
+% Entry: {title}{organisation}{dates}{description}
+\newcommand{\cventry}[4]{%
+  \needspace{5\baselineskip}%
+  {\bfseries #1}\hfill{\small\color{muted}#3}\par
+  {\color{accent}#2}\par\vspace{3pt}
+  #4\par\vspace{7pt}}
+
+% Project: {title}{link shown on the right}{description}
+\newcommand{\cvproject}[3]{%
+  \needspace{4\baselineskip}%
+  {\bfseries #1}\hfill{\small #2}\par\vspace{2pt}
+  #3\par\vspace{7pt}}
+
+% Skill tag (rounded "pill")
+\newcommand{\skilltag}[1]{%
+  \tikz[baseline=(t.base)]\node[fill=tagbg,text=bodytext,rounded corners=3pt,
+    inner xsep=5pt,inner ysep=2.5pt,font=\small](t){\strut #1};}
+
+% Skill row: {label}{tags}
+\newcommand{\skillrow}[2]{%
+  \noindent\begin{tabularx}{\linewidth}{@{}p{3.4cm}>{\raggedright\arraybackslash}X@{}}
+    {\bfseries\small #1} & {\lineskiplimit=2pt\lineskip=4pt #2}
+  \end{tabularx}\par\vspace{2pt}}
+
+% Course with grade
+\newcommand{\course}[2]{\item #1 \hfill{\color{accent}\bfseries #2}}
+\newenvironment{courses}[1]
+  {\needspace{5\baselineskip}{\small\color{muted}#1}\par\vspace{2pt}\small
+   \begin{multicols}{2}\begin{itemize}[leftmargin=10pt,itemsep=1pt,topsep=0pt,
+     label={\color{accent}\tiny\raisebox{0.3ex}{$\bullet$}}]}
+  {\end{itemize}\end{multicols}\normalsize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Header band (page 1)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\photo}{%
+  \IfFileExists{myphoto.jpg}
+    {\begin{tikzpicture}
+       \clip (0,0) circle (1.45cm);
+       \node[anchor=center] at (0,0) {\includegraphics[width=2.9cm]{myphoto.jpg}};
+     \end{tikzpicture}}
+    {\begin{tikzpicture}
+       \fill[accent] (0,0) circle (1.45cm);
+       \node[anchor=center,white,font=\Huge\bfseries] at (0,0) {RC};
+     \end{tikzpicture}}}
+
+\newcommand{\contact}[2]{{\color{accent!60}#1}\hspace{4pt}#2}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[headerbg] (current page.north west) rectangle ([yshift=-4.6cm]current page.north east);
+  \fill[accent]   ([yshift=-4.6cm]current page.north west) rectangle ([yshift=-4.75cm]current page.north east);
+  \node[anchor=west] at ([xshift=1.7cm,yshift=-2.3cm]current page.north west) {\photo};
+  \node[anchor=west,text width=13.2cm,text=white,align=left]
+    at ([xshift=5.2cm,yshift=-2.3cm]current page.north west) {%
+      {\fontsize{28}{32}\selectfont\bfseries Ricardo Cordeiro}\\[5pt]
+      {\large\color{accent!45} Software Engineer \,|\, Computer Science and Engineering}\\[11pt]
+      {\small
+       \contact{\faEnvelope}{\href{mailto:ricas.cordeiro@gmail.com}{ricas.cordeiro@gmail.com}}\hspace{12pt}
+       \contact{\faGlobe}{\href{https://ricardocajo.github.io/}{ricardocajo.github.io}}\hspace{12pt}
+       \contact{\faPhone}{(+351) 910627129}\\[4pt]
+       \contact{\faMapMarker*}{Montijo, Portugal}
+       % \hspace{12pt}\contact{\faLinkedin}{\href{https://www.linkedin.com/in/ricardodiascordeiro/}{LinkedIn}}
+      }};
+\end{tikzpicture}
+\vspace*{3.25cm}
+
+% About me
+\cvsection{About Me}
+Throughout my academic journey, I developed an interest in various fields of informatics, such as compilation techniques and robotics. I have attended conventions like \link{https://roscon.ros.org/world/2021/}{ROSCon} and \link{https://rose-workshops.github.io/rose2022/}{RoSE}. Additionally, I have presented my work at different events, including my \link{https://github.com/ricardocajo/thesis}{Thesis} on \textit{``Formalization and Runtime Verification of Invariants for Robotic Systems''} at \link{https://inforum.org.pt/}{INForum 2022}, and I have discussed Apache Flink development and challenges during a work-related \link{https://www.linkedin.com/feed/update/urn:li:activity:7216337295166033921/}{Meetup Event}; you can read more about Flink in my \link{https://medium.com/marionete/how-to-set-up-a-local-flink-cluster-using-docker-0a0a741504f6}{Medium article}. Outside of work, I am a basketball coach.
+
+% Experience
+\cvsection{Experience}
+
+\cventry{Software Engineer}{Opplane}{Dec 2025 -- Present}{%
+Engineering a transaction enrichment platform, taking it from a single-client monolith to a cloud-native product. The work spans the pipeline end to end, event-driven microservices with their caching, search and analytical storage layers, and dead-letter handling, as well as the observability around it: run-correlated structured logging and dashboards that make every run traceable.
+Alongside delivery, I helped build the internal AI platform: a central gateway for model access, spend control and tool integrations, observability and prompt management.}
+
+\cventry{Core Technologist}{Marionete}{May 2023 -- Dec 2025}{%
+Designed and built tailor-made technology platforms. With a strong focus on software development, I leveraged cloud-native, open-source, and emerging technologies, working across development, operations, and infrastructure (DevOps) to create distributed systems with CI/CD pipelines. While the primary focus was on financial services and the insurance sector, I also tackled the unique challenges of other industries, aligning solutions with Marionete's technological expertise.}
+
+\cventry{Software Developer}{Körber Supply Chain}{Sep 2022 -- May 2023}{%
+Developed solutions for warehouse management, focusing primarily on creating PL/SQL packages to handle complex business logic. Additionally, I was responsible for designing and implementing the user interface using a Java framework middleware, ensuring seamless integration between backend processes and the end-user experience.}
+
+\cventry{Junior Consultant}{ROFF}{Sep 2019 -- Jul 2020}{%
+Provided support services primarily focused on SAP Portal/SAP NetWeaver as a frontend Java framework, with Oracle SQL Developer serving as the persistence layer. Frequently accessed SAP ERP and ABAP code for backend tasks, giving me familiarity with their Model-View-Controller (MVC) architecture. Additionally, I handled various data services through SAP BI or custom Java code. During periods of low support activity, I assisted the development team or created tools to improve efficiency.}
+
+% Education
+\cvsection{Education}
+
+\cventry{Master's Degree in Computer Science and Engineering}{Faculdade de Ciências da Universidade de Lisboa}{2020 -- 2023}{%
+\link{https://github.com/ricardocajo/thesis}{Final Dissertation} on \textit{``Formalization and Runtime Verification of Invariants for Robotic Systems''}, advised by Professor \link{https://wiki.alcidesfonseca.com/about/}{Alcides Fonseca} (University of Lisbon) and Professor \link{http://www.christimperley.co.uk/}{Chris Timperley} (Carnegie Mellon University).\par\vspace{5pt}
+\begin{courses}{Main courses (average: 14)}
+  \course{Compilation Techniques}{16}
+  \course{Artificial Intelligence in Games}{17}
+  \course{Automatic Learning}{16}
+  \course{Game Design and Development}{17}
+  \course{Multi-Agent Systems}{16}
+\end{courses}}
+
+\cventry{Licentiate Degree in Computer Science and Engineering}{Faculdade de Ciências da Universidade de Lisboa}{2016 -- 2019}{%
+\begin{courses}{Main courses (average: 14)}
+  \course{Information Technology in the User's Perspective}{17}
+  \course{Computer Networks}{16}
+  \course{Introduction to Operational Research}{16}
+  \course{Introduction to Programming}{18}
+  \course{First Order Logic}{17}
+  \course{Introduction to Probabilities and Statistics}{17}
+\end{courses}}
+
+% Projects
+\cvsection{Projects and Publications}
+
+\cvproject{Error Monitor DSL (ROS + Gazebo)}{\link{https://github.com/ricardocajo/error-monitor-ros-gazebo}{\faGithub\ GitHub}}{%
+A domain-specific language to specify properties of robotic systems in ROS. Specifications written by developers in this language can be compiled to a monitor ROS module, that will detect violations of those properties. We have used this language to express the temporal and positional properties of robots, and we have automated the monitoring of some behavioral violations of robots in relation to their state or events during a simulation. I presented this work at \link{https://inforum.org.pt/}{INForum 2022}.}
+
+\cvproject{Proof of Concept: Flink and Kafka Integration}{\link{https://medium.com/marionete/how-to-set-up-a-local-flink-cluster-using-docker-0a0a741504f6}{\faMedium\ Article}}{%
+During my time at Marionete, I developed a proof of concept (POC) for a client, integrating Apache Flink with Kafka to achieve high-throughput data processing. This POC served as the basis for a work-related \link{https://www.linkedin.com/feed/update/urn:li:activity:7216337295166033921/}{Meetup Event} that a colleague and I delivered in partnership with Confluent, where we discussed the development and challenges of Apache Flink. Additionally, I authored a Medium article titled \link{https://medium.com/marionete/how-to-set-up-a-local-flink-cluster-using-docker-0a0a741504f6}{How to Set Up a Local Flink Cluster Using Docker}.}
+
+\cvproject{An Experience Report on Challenges in Learning the Robot Operating System}{}{%
+I helped write a paper where we describe the challenges and experience of learning ROS from the perspective of novice users. This work was presented by my colleague Paulo Canelas at \link{https://rose-workshops.github.io/rose2022/}{RoSE 2022}.}
+
+\cvproject{freakMinimalism}{\link{https://freak-minimalism.com/}{\faGlobe\ Website}}{%
+A project initiated by a friend, where I developed the website \link{https://freak-minimalism.com/}{freak-minimalism.com}. I am actively involved in all technical aspects, including ongoing maintenance, updates, and optimizations.}
+
+% Skills
+\cvsection{Tools and Technologies}
+
+\skillrow{Languages}{\skilltag{Java} \skilltag{Python}\hspace{6pt}{\small\color{muted}also familiar with Scala, JavaScript and SQL}}
+\skillrow{AI \& Agents}{\skilltag{LiteLLM} \skilltag{Claude Code} \skilltag{Agent Skills} \skilltag{Agentic Workflows} \skilltag{Bedrock AgentCore} \skilltag{Amazon Quick}}
+\skillrow{Databases}{\skilltag{MongoDB} \skilltag{Neo4j} \skilltag{Databricks} \skilltag{MySQL} \skilltag{Oracle Database} \skilltag{SQL Developer}}
+\skillrow{Data \& Streaming}{\skilltag{Apache Kafka} \skilltag{Apache Flink} \skilltag{Pub/Sub} \skilltag{Elasticsearch}}
+\skillrow{Cloud \& DevOps}{\skilltag{Docker} \skilltag{Kubernetes} \skilltag{GKE} \skilltag{OpenShift} \skilltag{Git} \skilltag{Grafana} \skilltag{Prometheus}}
+\skillrow{Frameworks \& Robotics}{\skilltag{Spring} \skilltag{Jinja} \skilltag{Unity} \skilltag{ROS} \skilltag{Gazebo} \skilltag{PLY (Python Lex-Yacc)}}
+
+% Other
+\cvsection{Other Experiences}
+
+\cventry{Basketball Coach}{Curso de Treinador de Grau 1, Federação Portuguesa de Basquetebol (FPB)}{}{%
+I coach basketball, working mainly with young kids, and hold the Grau 1 coaching certification from the Portuguese Basketball Federation. Before coaching, I played federated basketball from the age of 6 until university, at times serving as team captain, and kept playing at university at a lower tier.}
+
+\end{document}
